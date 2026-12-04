@@ -4,23 +4,20 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Unit test for simple App.
- */
-public class AppTest {
+public class VersionTest {
 
     @Test
-    public void ParseVersion_ValidString_ReturnsVersion() {
+    public void parse_validString_returnsVersion() {
         assertEquals(new Version(0,1,1), Version.parse("0.1.1"));
     }
 
     @Test
-    public void ParseVersion_InvalidString_ThrowsException() {
-        assertThrows(NumberFormatException.class, () -> Version.parse("1.0"));
+    public void parse_missingPatchInString_throwsException() {
+        assertThrowsExactly(NumberFormatException.class, () -> Version.parse("1.0"));
     }
 
     @Test
-    public void ParseVersion_ToStringParse_Roundtrip() {
+    public void parse_toStringParse_roundtrip() {
         Version v = new Version(1, 2, 3);
         assertEquals(v, Version.parse(v.toString()));
     }
