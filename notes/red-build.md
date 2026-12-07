@@ -5,7 +5,7 @@ I deliberately included a bug in `toString` method in `Version` record. Instead 
 The round-trip test shows the minor (2) repeated in place of the patch: expected 1.2.3, but was 1.2.2.
 Based on this report, I would notice in the test name what are the methods that are being called and inspect the behavior of each one.
 
-This run was recorded before the class was renamed to `VersionTest` and test method changed to `parse_toStringParse_roundtrip`.
+This run was recorded before the class was renamed to `VersionTest` and test method changed to `toStringThenParse_returnsSameVersion`.
 
 ## Maven output
 ```
