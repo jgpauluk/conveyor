@@ -10,7 +10,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrowsExactly;
 
-public class VersionTest {
+class VersionTest {
 
     @ParameterizedTest(name = "{0} parses to {1}.{2}.{3}")
     @CsvSource({"0.0.0, 0, 0, 0", "0.1.1, 0, 1, 1", "10.20.30, 10, 20, 30", "1.0.0, 1, 0, 0", "2147483647.0.0, 2147483647, 0, 0"})
@@ -29,32 +29,7 @@ public class VersionTest {
     void parse_badString_throwsException(String version) {
         assertThrowsExactly(IllegalArgumentException.class, () -> Version.parse(version));
     }
-/*
-    @Test
-    void parse_missingPatchInString_throwsException() {
-        assertThrowsExactly(IllegalArgumentException.class, () -> Version.parse("1.0"));
-    }
 
-    @Test
-    void parse_stringWithLeadingZero_throwsException() {
-        assertThrowsExactly(IllegalArgumentException.class, () -> Version.parse("01.0.0"));
-    }
-
-    @Test
-    void parse_stringWithPositiveSign_throwsException() {
-        assertThrowsExactly(IllegalArgumentException.class, () -> Version.parse("+1.0.3"));
-    }
-
-    @Test
-    void parse_negativeValue_throwsException() {
-        assertThrowsExactly(IllegalArgumentException.class, () -> Version.parse("0.-1.0"));
-    }
-
-    @Test
-    void parse_trailingDots_throwsException() {
-        assertThrowsExactly(IllegalArgumentException.class, () -> Version.parse("1.2.3.."));
-    }
-*/
     @Test
     void constructor_negativeValue_throwsException() {
         assertThrowsExactly(IllegalArgumentException.class, () -> new Version(0, -1, 0));
