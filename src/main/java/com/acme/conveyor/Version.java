@@ -14,7 +14,7 @@ record Version(int major, int minor, int patch) {
     }
 
     /**
-     * Converts a value of format major.minor.path into Version record.
+     * Converts a value of format major.minor.patch into Version record.
      * The values for major, minor and patch must be non-negative integers, such as
      * {@code 1.2.3}.
      *
@@ -28,20 +28,25 @@ record Version(int major, int minor, int patch) {
         String[] parts = text.split("\\.", -1);
 
         if (parts.length != 3) {
-            throw new IllegalArgumentException("String must contain exactly 3 parts. It must assume major.minor.patch format");
+            throw new IllegalArgumentException("Invalid parts number %s: String must contain exactly 3 parts. It must assume major.minor.patch format".formatted(text));
         }
-        else if((parts[0].length() > 1 && parts[0].startsWith("0")) ||
+        if ((parts[0].length() > 1 && parts[0].startsWith("0")) ||
             (parts[1].length() > 1 && parts[1].startsWith("0")) ||
             (parts[2].length() > 1 && parts[2].startsWith("0"))) {
-            throw new IllegalArgumentException("No part in major.minor.patch must not contain leading zero");
-        } else if(parts[0].startsWith("+") || parts[1].startsWith("+") || parts[2].startsWith("+")) {
-            throw new IllegalArgumentException("No part in major.minor.patch must not begin with + sign");
+            throw new IllegalArgumentException("Invalid version %s. No part in major.minor.patch must contain leading zero".formatted(text));
+        }
+        if (parts[0].startsWith("+") || parts[1].startsWith("+") || parts[2].startsWith("+")) {
+            throw new IllegalArgumentException("Invalid version %s. No part in major.minor.patch must begin with + sign".formatted(text));
         }
 
         try {
-            return new Version(Integer.parseInt(parts[0]), Integer.parseInt(parts[1]), Integer.parseInt(parts[2]));
+            int major = Integer.parseInt(parts[0]);
+            int minor = Integer.parseInt(parts[1]);
+            int patch = Integer.parseInt(parts[2]);
+
+            return new Version(major, minor, patch);
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Error to convert parts to int. Each component in 'major.minor.patch' must be positive integers", e);
+            throw new IllegalArgumentException("Invalid version %s. Each component in 'major.minor.patch' must be non-negative integers".formatted(text), e);
         }
     }
 }
