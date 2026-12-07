@@ -1,0 +1,5 @@
+# mvnw must stay LF or it fails on Linux and macOS
+mvnw text eol=lf
+
+# Windows batch files need CRLF
+*.cmd text eol=crlf
